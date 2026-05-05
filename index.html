@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>MARTY WILSON · MARINE ARTIST · GULF OF AMERICA</title>
+<meta name="description" content="Marty Wilson is a marine artist working out of the Gulf of America. Original since 1962. By hand, by hook, by heart." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="MARTY WILSON · MARINE ARTIST" />
+<meta property="og:description" content="More heart than hook. Marine artist. Original since 1962. Gulf of America." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://martywilson.com" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   MARTY WILSON · MARINE ARTIST
+   Brand film / hype page
+   Single-file HTML/CSS/JS
+   =========================================================== */
+
+:root{
+  --ink:        #0a0a0a;
+  --ink-2:      #121212;
+  --ink-3:      #1a1a1a;
+  --ink-4:      #232323;
+  --bone:       #ede4d3;
+  --bone-dim:   #b9ad95;
+  --bone-mute:  #6c6453;
+  --brass:      #c69a5a;
+  --brass-deep: #8a6a3a;
+  --blood:      #6e1a1a;
+  --sea:        #0e1e2a;
+  --rule:       rgba(237,228,211,0.14);
+  --rule-soft:  rgba(237,228,211,0.06);
+
+  --font-display: 'Anton', 'Bebas Neue', 'Impact', sans-serif;
+  --font-edit:    'Newsreader', 'Times New Roman', serif;
+  --font-ui:      'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --max: 1440px;
+  --gut: clamp(20px, 3vw, 56px);
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  background:var(--ink);
+  color:var(--bone);
+  font-family:var(--font-ui);
+  font-weight:400;
+  line-height:1.55;
+  letter-spacing:.01em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+::selection{ background:var(--brass); color:var(--ink); }
+
+/* ----- Film grain overlay ----- */
+.grain{
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:200;
+  opacity:.07;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.93   0 0 0 0 0.89   0 0 0 0 0.83   0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ----- Cursor ----- */
+.cursor{
+  position:fixed; top:0; left:0; width:14px; height:14px;
+  border:1px solid var(--bone);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:300;
+  mix-blend-mode:difference;
+  transition: width .25s var(--ease), height .25s var(--ease), background .2s var(--ease);
+}
+.cursor.is-hover{ width:44px; height:44px; background:var(--bone); }
+@media (hover:none){ .cursor{ display:none; } }
+
+/* ----- Layout primitives ----- */
+.container{ width:100%; max-width:var(--max); margin:0 auto; padding-inline:var(--gut); }
+.row{ display:flex; align-items:center; gap:24px; }
+.label{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bone-dim);
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--bone-dim);
+}
+.eyebrow::before{ content:""; width:18px; height:1px; background:var(--brass); }
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:400;
+  line-height:.86;
+  letter-spacing:.005em;
+  text-transform:uppercase;
+  margin:0;
+}
+h1{ font-size:clamp(72px, 14vw, 240px); }
+h2{ font-size:clamp(56px, 9vw, 160px); }
+h3{ font-size:clamp(36px, 5vw, 72px); }
+h4{ font-size:clamp(22px, 2.5vw, 36px); }
+
+p{ margin:0; }
+.lede{
+  font-family:var(--font-edit);
+  font-size:clamp(18px, 1.6vw, 24px);
+  line-height:1.45;
+  color:var(--bone);
+  max-width:60ch;
+}
+.italic{ font-family:var(--font-edit); font-style:italic; }
+
+/* ----- Buttons ----- */
+.btn{
+  display:inline-flex; align-items:center; gap:14px;
+  padding:18px 28px;
+  font-family:var(--font-mono);
+  font-size:12px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--ink);
+  background:var(--bone);
+  border:1px solid var(--bone);
+  transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+  position:relative;
+}
+.btn:hover{ background:var(--brass); border-color:var(--brass); color:var(--ink); transform:translateY(-2px); }
+.btn .arrow{ transition: transform .3s var(--ease); }
+.btn:hover .arrow{ transform: translateX(6px); }
+
+.btn-ghost{ background:transparent; color:var(--bone); border-color:var(--rule); }
+.btn-ghost:hover{ background:var(--bone); color:var(--ink); border-color:var(--bone); }
+
+.btn-xl{ padding:26px 44px; font-size:13px; }
+
+/* ----- Top nav ----- */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:22px var(--gut);
+  display:flex; align-items:center; justify-content:space-between;
+  mix-blend-mode:difference;
+  color:var(--bone);
+}
+.nav-mark{
+  font-family:var(--font-display);
+  font-size:22px; letter-spacing:.12em; text-transform:uppercase;
+}
+.nav-mark span{ color:var(--brass); }
+.nav-links{
+  display:flex; gap:38px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+}
+.nav-links a{ position:relative; padding:6px 0; }
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+  background:currentColor; transition: width .35s var(--ease);
+}
+.nav-links a:hover::after{ width:100%; }
+.nav-cta{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  border:1px solid currentColor;
+  padding:10px 16px;
+}
+@media (max-width: 880px){
+  .nav-links{ display:none; }
+  .nav-mark{ font-size:18px; }
+}
+
+/* ===========================================================
+   HERO · split: type left, portrait right
+   =========================================================== */
+.hero{
+  position:relative;
+  min-height:100svh;
+  padding:140px var(--gut) 8svh;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(198,154,90,.10), transparent 55%),
+    radial-gradient(ellipse at 20% 90%, rgba(14,30,42,.6), transparent 50%),
+    linear-gradient(180deg, #0d0d0d 0%, #060606 100%);
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 3px 4px);
+  pointer-events:none;
+}
+.hero-vignette{
+  position:absolute; inset:0; z-index:0;
+  background: radial-gradient(ellipse at 50% 110%, transparent 0%, rgba(10,10,10,.85) 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative; z-index:1;
+  display:grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap:clamp(40px, 6vw, 96px);
+  align-items:center;
+  min-height:calc(100svh - 220px);
+  max-width:var(--max);
+  margin:0 auto;
+}
+
+.hero-top{
+  position:absolute; top:104px; left:var(--gut); right:var(--gut);
+  display:flex; justify-content:space-between; align-items:flex-start;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--bone-dim);
+  z-index:2;
+}
+.hero-top .stack > div{ margin-bottom:6px; }
+.hero-top .right{ text-align:right; }
+
+.hero-kanji{
+  font-family:var(--font-edit);
+  font-size:clamp(180px, 26vw, 420px);
+  line-height:.85;
+  color:var(--brass);
+  opacity:.05;
+  position:absolute;
+  right:-2vw; bottom:-4vw;
+  letter-spacing:0;
+  pointer-events:none;
+  user-select:none;
+  z-index:0;
+}
+
+.hero-title{ position:relative; }
+.hero-title .line{ display:block; overflow:hidden; }
+.hero-title .line span{
+  display:block;
+  transform:translateY(110%);
+  animation: rise 1.2s var(--ease) forwards;
+}
+.hero-title .line:nth-child(2) span{ animation-delay:.12s; }
+.hero-title .line:nth-child(3) span{ animation-delay:.24s; padding-left:clamp(20px, 6vw, 100px); }
+.hero-title em{
+  font-family:var(--font-edit);
+  font-style:italic;
+  font-weight:400;
+  font-size:.45em;
+  color:var(--brass);
+  letter-spacing:.005em;
+  text-transform:none;
+  display:inline-block;
+  transform:translateY(-.18em);
+  margin-right:.18em;
+}
+@keyframes rise{ to{ transform:translateY(0); } }
+
+.hero-portrait{
+  position:relative;
+  aspect-ratio: 4 / 5;
+  width:100%;
+  max-width:520px;
+  justify-self:end;
+  border:1px solid var(--rule);
+  background:
+    linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.6) 100%),
+    url('photos/web/marty-headshot-dark.jpg');
+  background-size:cover;
+  background-position: 50% 28%;
+  overflow:hidden;
+  transform:translateY(40px);
+  opacity:0;
+  animation: portrait-in 1.4s var(--ease) .35s forwards;
+  filter: contrast(1.06) saturate(.92);
+}
+@keyframes portrait-in{ to{ transform:translateY(0); opacity:1; } }
+.hero-portrait::before{
+  content:""; position:absolute; top:14px; left:14px; width:34px; height:34px;
+  border-top:1px solid var(--brass);
+  border-left:1px solid var(--brass);
+}
+.hero-portrait::after{
+  content:""; position:absolute; bottom:14px; right:14px; width:34px; height:34px;
+  border-bottom:1px solid var(--brass);
+  border-right:1px solid var(--brass);
+}
+.hero-portrait .strip{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:14px 18px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 100%);
+  display:flex; justify-content:space-between; align-items:flex-end;
+  font-family:var(--font-mono);
+  font-size:10px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--bone);
+}
+.hero-portrait .strip .name{
+  font-family:var(--font-display);
+  font-size:18px; letter-spacing:.08em;
+}
+.hero-portrait .stamp{
+  position:absolute; top:18px; right:18px;
+  font-family:var(--font-mono);
+  font-size:10px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--brass);
+  background:rgba(10,10,10,.65);
+  padding:6px 10px;
+  border:1px solid rgba(198,154,90,.3);
+}
+
+.hero-foot{
+  position:absolute; bottom:6svh;
+  left:var(--gut); right:var(--gut);
+  display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  flex-wrap:wrap;
+  z-index:2;
+}
+.hero-foot .meta{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--bone-dim);
+  max-width:34ch;
+}
+.hero-foot .meta strong{ display:block; color:var(--bone); font-weight:500; margin-bottom:6px; }
+.scroll-cue{
+  display:flex; align-items:center; gap:14px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--bone-dim);
+}
+.scroll-cue .bar{
+  width:1px; height:60px; background:var(--bone-dim); position:relative; overflow:hidden;
+}
+.scroll-cue .bar::after{
+  content:""; position:absolute; top:-60px; left:0; width:1px; height:60px;
+  background:var(--bone);
+  animation: drip 2.4s var(--ease) infinite;
+}
+@keyframes drip{ 0%{ top:-60px; } 100%{ top:60px; } }
+
+@media (max-width: 880px){
+  .hero{ padding-top:120px; padding-bottom:160px; }
+  .hero-grid{ grid-template-columns:1fr; gap:40px; min-height:auto; }
+  .hero-portrait{ max-width:380px; justify-self:center; }
+  .hero-foot{ position:static; margin-top:36px; }
+}
+
+/* ===========================================================
+   MARQUEE
+   =========================================================== */
+.marquee{
+  border-block:1px solid var(--rule);
+  background:var(--ink);
+  overflow:hidden;
+  padding:22px 0;
+}
+.marquee-track{
+  display:flex; gap:64px; white-space:nowrap;
+  font-family:var(--font-display);
+  font-size:clamp(28px, 4vw, 56px);
+  letter-spacing:.01em;
+  color:var(--bone);
+  animation: scroll 40s linear infinite;
+}
+.marquee-track span.dot{ color:var(--brass); }
+.marquee-track span.kanji{ font-family:var(--font-edit); color:var(--brass); }
+@keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ===========================================================
+   SECTION SCAFFOLD
+   =========================================================== */
+section{ position:relative; padding:clamp(80px, 12vw, 180px) 0; }
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:40px;
+  margin-bottom:64px; flex-wrap:wrap;
+}
+.section-head .index{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--brass);
+}
+.section-head h2{ flex:1; min-width:280px; }
+.section-head .lede{ max-width:42ch; }
+
+.reveal{ opacity:0; transform:translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ===========================================================
+   MANIFESTO
+   =========================================================== */
+.manifesto{
+  background:var(--ink);
+  padding:clamp(80px, 14vw, 200px) 0;
+  border-bottom:1px solid var(--rule);
+}
+.manifesto .grid{
+  display:grid; grid-template-columns: 1fr 1fr;
+  gap:80px; align-items:start;
+}
+.manifesto .pull{
+  font-family:var(--font-edit);
+  font-size:clamp(28px, 4vw, 56px);
+  line-height:1.15;
+  font-style:italic;
+  color:var(--bone);
+}
+.manifesto .pull em{ color:var(--brass); font-style:italic; }
+.manifesto .body p + p{ margin-top:1em; }
+.signature{ margin-top:36px; display:flex; align-items:center; gap:18px; }
+.signature svg{ width:160px; height:auto; }
+.signature .meta{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--bone-dim);
+}
+@media (max-width:880px){ .manifesto .grid{ grid-template-columns:1fr; gap:48px; } }
+
+/* ===========================================================
+   THE THREE HANDS · identity, not store
+   =========================================================== */
+.work{ background:var(--ink); }
+.work-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+  background:var(--rule); border:1px solid var(--rule);
+}
+.work-card{
+  background:var(--ink);
+  padding:clamp(32px, 3.6vw, 56px);
+  min-height:520px;
+  position:relative;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+  transition: background .4s var(--ease);
+}
+.work-card:hover{ background:var(--ink-2); }
+.work-card .num{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; color:var(--brass);
+}
+.work-card h3{ margin-top:auto; font-size:clamp(40px, 4.2vw, 72px); }
+.work-card .kanji{
+  position:absolute; top:30px; right:30px;
+  font-family:var(--font-edit);
+  color:var(--brass); opacity:.4;
+  font-size:84px; line-height:1;
+}
+.work-card .desc{
+  font-family:var(--font-edit);
+  font-style:italic;
+  font-size:16px; line-height:1.5;
+  color:var(--bone-dim);
+  max-width:32ch;
+  margin-top:18px;
+}
+.work-card .meta-row{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:32px;
+  padding-top:20px;
+  border-top:1px solid var(--rule);
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bone-dim);
+}
+@media (max-width:880px){ .work-grid{ grid-template-columns:1fr; } }
+
+/* ===========================================================
+   STORY · split editorial
+   =========================================================== */
+.story{ background:var(--ink); position:relative; overflow:hidden; }
+.story .grid{
+  display:grid; grid-template-columns: 1fr 1fr;
+  gap:80px; align-items:center;
+}
+.story-art{
+  position:relative;
+  aspect-ratio: 4/5;
+  background-image:
+    linear-gradient(180deg, rgba(10,10,10,.05), rgba(10,10,10,.5)),
+    url('photos/web/marty-fishing.jpg');
+  background-size:cover; background-position:center;
+  border:1px solid var(--rule);
+  filter: saturate(.92) contrast(1.04);
+}
+.story-art::after{
+  content:"PLATE 02 · ON THE RUN, GULF OF AMERICA";
+  position:absolute; bottom:18px; left:18px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em;
+  color:var(--bone);
+  background:rgba(10,10,10,.6);
+  padding:8px 12px;
+}
+.story-text h2{ font-size:clamp(56px, 7vw, 110px); }
+.story-text .lede{ margin-top:28px; }
+.story-text .body{
+  margin-top:24px;
+  font-family:var(--font-edit);
+  font-size:18px; line-height:1.6;
+  color:var(--bone-dim);
+  max-width:46ch;
+}
+.story-text .body p + p{ margin-top:1em; }
+
+.story-stats{
+  margin-top:48px;
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+  background:var(--rule); border:1px solid var(--rule);
+}
+.story-stats div{ background:var(--ink); padding:24px 20px; }
+.story-stats .num{
+  font-family:var(--font-display);
+  font-size:48px; color:var(--brass); line-height:1;
+}
+.story-stats .label{ margin-top:8px; }
+
+@media (max-width:880px){ .story .grid{ grid-template-columns:1fr; gap:40px; } }
+
+/* ===========================================================
+   IN THE FIELD · editorial photo spread
+   =========================================================== */
+.field{
+  background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  border-block:1px solid var(--rule);
+}
+.field-grid{
+  display:grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap:40px;
+  align-items:stretch;
+}
+.field-photo{
+  position:relative;
+  border:1px solid var(--rule);
+  overflow:hidden;
+  min-height:600px;
+  background-size:cover; background-position:center;
+  filter:saturate(.92) contrast(1.04);
+}
+.field-photo.cigar{
+  background-image:
+    linear-gradient(180deg, rgba(10,10,10,0) 60%, rgba(10,10,10,.6) 100%),
+    url('photos/web/cigar-marty.jpg');
+}
+.field-photo.studio{
+  background-image:
+    linear-gradient(180deg, rgba(10,10,10,0) 60%, rgba(10,10,10,.6) 100%),
+    url('photos/web/marty-headshot-light.jpg');
+  background-position: 50% 30%;
+  filter:saturate(.85) contrast(1.02);
+}
+.field-photo .stamp{
+  position:absolute; top:18px; left:18px;
+  font-family:var(--font-mono);
+  font-size:10px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--bone);
+  background:rgba(10,10,10,.65);
+  padding:8px 12px;
+}
+.field-photo .caption{
+  position:absolute; bottom:0; left:0; right:0;
+  padding:20px 22px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,.85));
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bone);
+}
+.field-side{
+  display:grid;
+  grid-template-rows: 1fr auto;
+  gap:24px;
+}
+.field-quote{
+  background:var(--ink);
+  border:1px solid var(--rule);
+  padding:clamp(32px, 3.6vw, 56px);
+  display:flex; flex-direction:column; justify-content:center;
+}
+.field-quote .mark{
+  font-family:var(--font-edit);
+  font-size:120px; line-height:.7;
+  color:var(--brass); opacity:.5;
+  margin-bottom:8px;
+}
+.field-quote blockquote{
+  margin:0;
+  font-family:var(--font-edit);
+  font-style:italic;
+  font-size:clamp(22px, 2.2vw, 30px);
+  line-height:1.3;
+  color:var(--bone);
+}
+.field-quote cite{
+  display:block;
+  margin-top:24px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--bone-dim);
+  font-style:normal;
+}
+@media (max-width:880px){
+  .field-grid{ grid-template-columns:1fr; }
+  .field-photo{ min-height:480px; }
+}
+
+/* ===========================================================
+   PILLARS · 4 ethos statements
+   =========================================================== */
+.pillars{ background:var(--ink); }
+.pillars-grid{
+  display:grid; grid-template-columns:repeat(4, 1fr);
+  gap:1px;
+  background:var(--rule);
+  border:1px solid var(--rule);
+}
+.pillar{
+  background:var(--ink);
+  padding:clamp(32px, 3.4vw, 52px);
+  min-height:340px;
+  display:flex; flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  transition: background .35s var(--ease);
+}
+.pillar:hover{ background:var(--ink-2); }
+.pillar .num{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; color:var(--brass);
+}
+.pillar h3{
+  font-size:clamp(36px, 3.6vw, 56px);
+  margin:auto 0 18px;
+}
+.pillar p{
+  font-family:var(--font-edit);
+  font-style:italic;
+  font-size:15px; line-height:1.5;
+  color:var(--bone-dim);
+  max-width:30ch;
+}
+@media (max-width:1080px){ .pillars-grid{ grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:560px){ .pillars-grid{ grid-template-columns:1fr; } }
+
+/* ===========================================================
+   STORE CTA · single huge call to action
+   =========================================================== */
+.store-cta{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(120px, 18vw, 260px) 0;
+  background:#050505;
+}
+.store-cta::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(5,5,5,.6) 0%, rgba(5,5,5,.92) 100%),
+    url('photos/web/marty-fishing.jpg');
+  background-size:cover; background-position:center 40%;
+  filter: saturate(.4) contrast(1.05);
+  z-index:0;
+}
+.store-cta::after{
+  content:"魚拓";
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--font-edit);
+  font-size:clamp(280px, 40vw, 600px);
+  color:var(--brass); opacity:.05;
+  pointer-events:none;
+}
+.store-cta .inner{
+  position:relative; z-index:1;
+  text-align:center;
+  max-width:1000px; margin:0 auto;
+}
+.store-cta h2{
+  font-size:clamp(80px, 14vw, 240px);
+  line-height:.86;
+}
+.store-cta h2 em{
+  font-family:var(--font-edit);
+  font-style:italic;
+  color:var(--brass);
+  text-transform:none;
+  font-size:.65em;
+  display:block;
+  letter-spacing:0;
+  margin-top:8px;
+}
+.store-cta .lede{
+  margin:32px auto 0;
+}
+.store-cta .cta-row{
+  margin-top:56px;
+  display:flex; justify-content:center; align-items:center;
+  gap:24px; flex-wrap:wrap;
+}
+.store-cta .url{
+  margin-top:32px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--bone-dim);
+}
+.store-cta .url span{ color:var(--brass); }
+
+/* ===========================================================
+   NEWSLETTER
+   =========================================================== */
+.subscribe{
+  background:var(--ink);
+  padding:clamp(100px, 16vw, 220px) 0;
+  position:relative; overflow:hidden;
+  border-top:1px solid var(--rule);
+}
+.subscribe .inner{
+  position:relative; z-index:1;
+  max-width:780px; margin:0 auto;
+  text-align:center;
+}
+.subscribe h2{ font-size:clamp(56px, 8vw, 140px); }
+.subscribe .lede{ margin:24px auto 0; }
+.subscribe form{
+  margin-top:48px;
+  display:flex;
+  border:1px solid var(--rule);
+  background:var(--ink-2);
+}
+.subscribe input[type=email]{
+  flex:1;
+  background:transparent; border:0;
+  padding:22px 24px;
+  font-family:var(--font-mono);
+  font-size:13px; letter-spacing:.18em;
+  color:var(--bone);
+  outline:none;
+}
+.subscribe input[type=email]::placeholder{ color:var(--bone-mute); text-transform:uppercase; }
+.subscribe button[type=submit]{
+  padding:22px 36px;
+  background:var(--bone); color:var(--ink);
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.28em; text-transform:uppercase;
+  transition: background .3s var(--ease);
+}
+.subscribe button[type=submit]:hover{ background:var(--brass); }
+.subscribe .fineprint{
+  margin-top:18px;
+  font-family:var(--font-mono);
+  font-size:10px; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--bone-mute);
+}
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */
+footer{
+  background:var(--ink-2);
+  border-top:1px solid var(--rule);
+  padding:80px var(--gut) 40px;
+}
+.foot-grid{
+  display:grid; grid-template-columns: 2fr 1fr 1fr;
+  gap:48px;
+  max-width:var(--max);
+  margin:0 auto 48px;
+}
+.foot-grid h5{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 18px;
+}
+.foot-grid ul{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+.foot-grid a{
+  font-family:var(--font-mono);
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--bone-dim);
+  transition: color .25s var(--ease);
+}
+.foot-grid a:hover{ color:var(--bone); }
+.foot-mark{
+  font-family:var(--font-display);
+  font-size:clamp(64px, 10vw, 160px);
+  line-height:.85;
+  color:var(--bone);
+  letter-spacing:.01em;
+}
+.foot-mark span{ color:var(--brass); }
+.foot-tag{
+  font-family:var(--font-edit); font-style:italic;
+  color:var(--bone-dim);
+  margin-top:18px; max-width:34ch;
+}
+.foot-bottom{
+  max-width:var(--max);
+  margin:0 auto;
+  padding-top:30px;
+  border-top:1px solid var(--rule);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bone-mute);
+  flex-wrap:wrap; gap:16px;
+}
+@media (max-width:880px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .foot-grid{ grid-template-columns:1fr; } }
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:0s !important; animation-delay:0s !important; transition-duration:0s !important; }
+  .scroll-cue .bar::after{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" aria-label="Primary">
+  <a href="#" class="nav-mark">M<span>·</span>W</a>
+  <div class="nav-links" role="navigation">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#work">The Work</a>
+    <a href="#story">Story</a>
+    <a href="#field">In The Field</a>
+    <a href="#pillars">Pillars</a>
+  </div>
+  <a href="https://martywilson.com" class="nav-cta">See the Work →</a>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" role="banner">
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-kanji" aria-hidden="true">魚拓</div>
+
+  <div class="hero-top">
+    <div class="stack">
+      <div>Marine Artist</div>
+      <div>Original since 1962</div>
+      <div>Gulf of America</div>
+    </div>
+    <div class="right">
+      <div>est. ’62 · MS · USA</div>
+      <div>By Hand · By Hook · By Heart</div>
+      <div>魚拓 · GYOTAKU</div>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <h1 class="hero-title">
+      <span class="line"><span>More</span></span>
+      <span class="line"><span><em>heart than</em></span></span>
+      <span class="line"><span>Hook.</span></span>
+    </h1>
+
+    <figure class="hero-portrait" data-parallax aria-label="Marty Wilson, marine artist">
+      <span class="stamp">PLATE 01 · THE ARTIST</span>
+      <figcaption class="strip">
+        <span class="name">MARTY WILSON</span>
+        <span>Marine Artist · Est. 1962</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="hero-foot">
+    <div class="meta">
+      <strong>Marty Wilson · Marine Artist</strong>
+      Born on the Gulf. Raised on the Gulf. Painting it for half a century.
+    </div>
+    <div class="row" style="gap:14px; flex-wrap:wrap;">
+      <a href="#story" class="btn">Read the Story <span class="arrow">→</span></a>
+      <a href="https://martywilson.com" class="btn btn-ghost">See the Work</a>
+    </div>
+    <div class="scroll-cue"><div class="bar"></div><span>Scroll</span></div>
+  </div>
+</header>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>GULF OF AMERICA</span><span class="dot">·</span>
+    <span>ORIGINAL SINCE 1962</span><span class="dot">·</span>
+    <span>BY HAND · BY HOOK · BY HEART</span><span class="dot">·</span>
+    <span class="kanji">魚拓</span> <span>GYOTAKU</span><span class="dot">·</span>
+    <span>MORE HEART THAN HOOK</span><span class="dot">·</span>
+    <span>MARINE ARTIST</span><span class="dot">·</span>
+    <span>GULF OF AMERICA</span><span class="dot">·</span>
+    <span>ORIGINAL SINCE 1962</span><span class="dot">·</span>
+    <span>BY HAND · BY HOOK · BY HEART</span><span class="dot">·</span>
+    <span class="kanji">魚拓</span> <span>GYOTAKU</span><span class="dot">·</span>
+    <span>MORE HEART THAN HOOK</span><span class="dot">·</span>
+    <span>MARINE ARTIST</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ===================== MANIFESTO ===================== -->
+<section class="manifesto reveal" id="manifesto">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <div class="eyebrow">Manifesto · 01</div>
+        <p class="pull" style="margin-top:24px;">
+          “The fish came first. <em>I just listen long enough</em> to put a frame around what the water already said.”
+        </p>
+      </div>
+      <div class="body">
+        <p class="lede">
+          Marty Wilson is a marine artist working out of the Gulf of America. He paints what he chases. Blue marlin, yellowfin, mahi, snapper, cobia, tarpon. He signs his name to every piece that leaves the shop.
+        </p>
+        <p class="lede" style="margin-top:18px;">
+          No mass-produced graphics. No copy-paste species. No borrowed line. Every original he makes started as a fish and a man and a question. It ended as something worth hanging on a wall, wearing on a back, or carrying around a neck.
+        </p>
+        <div class="signature" aria-label="Marty Wilson signature">
+          <svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 45 Q 18 5, 30 40 T 60 30 Q 80 10, 95 40 Q 110 50, 130 25 Q 150 5, 165 35 Q 178 50, 195 28 Q 205 18, 215 30"
+                  fill="none" stroke="#ede4d3" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="meta">Marty Wilson · Marine Artist</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE THREE HANDS ===================== -->
+<section class="work reveal" id="work">
+  <div class="container">
+    <div class="section-head">
+      <div class="index">02 · The Work</div>
+      <h2>Three Hands.<br/>One Signature.</h2>
+      <p class="lede">Marty works in three traditions: Western marine fine art, the Japanese discipline of gyotaku, and clinical biological profiles. Same hand. Same signature. Different language for the same fish.</p>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="num">i. Fine Art</div>
+        <div class="kanji">001</div>
+        <h3>Painted<br/>From The<br/>Deck.</h3>
+        <p class="desc">Original signed paintings. Drawn from fish that fought back, in light that didn’t hold still. The work that started it all.</p>
+        <div class="meta-row">
+          <span>Western Tradition</span>
+          <span>Est. 1962</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="num">ii. Gyotaku 魚拓</div>
+        <div class="kanji">魚拓</div>
+        <h3>The Fish<br/>Is The<br/>Brush.</h3>
+        <p class="desc">A 19th-century Japanese discipline of fish-printing. Marty pulls each one by hand, from a real fish, at real scale. The species signs the page. He just witnesses it.</p>
+        <div class="meta-row">
+          <span>Japanese Tradition</span>
+          <span>By Hand</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="num">iii. Biological Profile</div>
+        <div class="kanji">003</div>
+        <h3>Dissected.<br/>Reverently.</h3>
+        <p class="desc">Anatomically true studies. Red drum, snapper, cobia, grouper. The species drawn the way a scientist would draw it. Then signed the way an artist would sign it.</p>
+        <div class="meta-row">
+          <span>Scientific Tradition</span>
+          <span>By Eye</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORY ===================== -->
+<section class="story reveal" id="story">
+  <div class="container">
+    <div class="grid">
+      <div class="story-art" aria-hidden="true"></div>
+      <div class="story-text">
+        <div class="eyebrow">Origin · 03</div>
+        <h2 style="margin-top:20px;">Original<br/>Since 1962.</h2>
+        <p class="lede">
+          Born on the Gulf. Raised on the Gulf. Painting it for half a century. That’s not a marketing line. That’s the calendar.
+        </p>
+        <div class="body">
+          <p>The work started where most fish stories start: on a boat, with a man, and a fish that wouldn’t stop moving. Marty drew the first one to remember it. He drew the next one because the first one wasn’t good enough.</p>
+          <p>Sixty-something years later, he’s still trying to make the next one better than the last. <em class="italic" style="color:var(--brass);">More heart than hook</em>. That’s the rule, and the only one he keeps.</p>
+        </div>
+
+        <div class="story-stats">
+          <div>
+            <div class="num">62</div>
+            <div class="label">Original since</div>
+          </div>
+          <div>
+            <div class="num">3</div>
+            <div class="label">Disciplines, one hand</div>
+          </div>
+          <div>
+            <div class="num">1</div>
+            <div class="label">Signature on every piece</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IN THE FIELD ===================== -->
+<section class="field reveal" id="field">
+  <div class="container">
+    <div class="section-head">
+      <div class="index">04 · In The Field</div>
+      <h2>The Work<br/>Comes From<br/>The Water.</h2>
+      <p class="lede">He doesn’t paint from photographs other men took. The studio is the deck. The reference is the fish on the line. Everything starts where the water starts.</p>
+    </div>
+
+    <div class="field-grid">
+      <div class="field-photo cigar">
+        <div class="stamp">PLATE 03</div>
+        <div class="caption">The crew · Mississippi Sound · Sunrise run</div>
+      </div>
+
+      <div class="field-side">
+        <div class="field-photo studio">
+          <div class="stamp">PLATE 04</div>
+          <div class="caption">Back from the water · Same hat · Same hands</div>
+        </div>
+        <div class="field-quote">
+          <div class="mark">“</div>
+          <blockquote>
+            More heart than hook. That’s the rule. The fish gets the respect first. The line and the brush come after.
+          </blockquote>
+          <cite>Marty Wilson · Gulf of America</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PILLARS ===================== -->
+<section class="pillars reveal" id="pillars">
+  <div class="container">
+    <div class="section-head">
+      <div class="index">05 · The Pillars</div>
+      <h2>Four Words.<br/>One Code.</h2>
+      <p class="lede">Everything comes back to four words. The paintings. The prints. The apparel. The jewelry. He’s been living by them since 1962.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="num">01</div>
+        <h3>Be<br/>Original.</h3>
+        <p>Borrowed lines don’t hang on his walls. Every piece is drawn first, signed last, and made by the same hand that caught the fish.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02</div>
+        <h3>By<br/>Hand.</h3>
+        <p>No shortcuts. No mass-produced graphics. The brush, the ink, the silver, the signature. All of it pulled the long way, on purpose.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">03</div>
+        <h3>By<br/>Hook.</h3>
+        <p>Earned, not bought. Every species he draws is one he chased. The art is downstream of the work it took to find the fish.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">04</div>
+        <h3>By<br/>Heart.</h3>
+        <p>More heart than hook. The water gets the respect first. The line and the brush come after. Always have. Always will.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORE CTA ===================== -->
+<section class="store-cta reveal" aria-label="See the work">
+  <div class="container">
+    <div class="inner">
+      <div class="eyebrow" style="justify-content:center;">06 · The Work Is Live</div>
+      <h2 style="margin-top:24px;">
+        See It<br/>For Yourself.
+        <em>The originals, the prints, the apparel, the jewelry. All of it, signed by the same hand.</em>
+      </h2>
+      <div class="cta-row">
+        <a href="https://martywilson.com" class="btn btn-xl">
+          Enter the Store <span class="arrow">→</span>
+        </a>
+      </div>
+      <div class="url">martywilson<span>.</span>com</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="subscribe reveal" id="subscribe">
+  <div class="container">
+    <div class="inner">
+      <div class="eyebrow" style="justify-content:center;">Drop Alerts · 07</div>
+      <h2 style="margin-top:20px;">Stay In<br/>The Boat.</h2>
+      <p class="lede" style="margin-left:auto; margin-right:auto;">
+        Marty drops new originals when the work is ready, not on a schedule. Subscribers hear about it before the rest of the coast.
+      </p>
+      <form action="#" onsubmit="event.preventDefault(); this.querySelector('button').textContent='You’re In →';">
+        <input type="email" placeholder="email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="fineprint">No noise. Drops, originals, and the occasional fish story.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-mark">MARTY<br/>WILSON<span>.</span></div>
+      <div class="foot-tag italic">Marine artist. Original since 1962. By hand. By hook. By heart. · Gulf of America</div>
+    </div>
+    <div>
+      <h5>The Work</h5>
+      <ul>
+        <li><a href="https://martywilson.com">See Everything →</a></li>
+        <li><a href="https://martywilson.com/pages/about-us">About Marty</a></li>
+        <li><a href="https://martywilson.com/pages/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Follow</h5>
+      <ul>
+        <li><a href="https://instagram.com/martywilsonart">@MartyWilsonArt · Instagram</a></li>
+        <li><a href="https://facebook.com/martywilsonart">@MartyWilsonArt · Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© <span id="yr"></span> Marty Wilson · Marine Artist · All Rights Reserved</div>
+    <div>Designed in the Gulf · Built for the run</div>
+  </div>
+</footer>
+
+<script>
+/* ============== Year ============== */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ============== Reveal-on-scroll ============== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{ threshold:.12 });
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============== Subtle hero portrait parallax ============== */
+const portrait = document.querySelector('.hero-portrait[data-parallax]');
+let ticking = false;
+function onScroll(){
+  if(!ticking){
+    requestAnimationFrame(()=>{
+      const y = window.scrollY;
+      if(portrait && y < window.innerHeight * 1.2){
+        portrait.style.translate = `0 ${y * -0.06}px`;
+      }
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+
+/* ============== Custom cursor ============== */
+const cur = document.querySelector('.cursor');
+let cx = window.innerWidth/2, cy = window.innerHeight/2;
+let tx = cx, ty = cy;
+function loop(){
+  cx += (tx - cx) * .18;
+  cy += (ty - cy) * .18;
+  cur.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+  requestAnimationFrame(loop);
+}
+window.addEventListener('mousemove', (e)=>{ tx = e.clientX; ty = e.clientY; });
+loop();
+document.querySelectorAll('a,button,.work-card,.pillar,.field-photo,input').forEach(el=>{
+  el.addEventListener('mouseenter', ()=>cur.classList.add('is-hover'));
+  el.addEventListener('mouseleave', ()=>cur.classList.remove('is-hover'));
+});
+</script>
+
+</body>
+</html>

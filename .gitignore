@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Editor / OS junk
+*.swp
+*.swo
+.vscode/
+.idea/
+Thumbs.db
